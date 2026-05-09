@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Watering Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Automatic Plant Watering System</h1>
+      <p>Smart IoT Irrigation Dashboard</p>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Current Moisture</div>
+        <div class="stat-value" id="currentMoisture">--%</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="moistureBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pump Status</div>
+        <div class="stat-value" id="pumpStatus">OFF</div>
+        <div class="stat-sub" id="pumpStatusText">Idle</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Readings</div>
+        <div class="stat-value" id="totalReadings">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg Moisture</div>
+        <div class="stat-value" id="avgMoisture">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pump Usage</div>
+        <div class="stat-value" id="pumpUsage">0%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Alerts</div>
+        <div class="stat-value" id="alertCount">0</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Moisture vs Time</h3>
+        <canvas id="moistureChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>Moisture vs Pump Activity</h3>
+        <canvas id="pumpChart"></canvas>
+      </div>
+    </div>
+
+    <div class="events-section">
+      <h3>Recent Events</h3>
+      <table id="eventsTable">
+        <thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead>
+        <tbody id="eventsBody"></tbody>
+      </table>
+    </div>
+
+    <footer>Automatic Plant Watering System &copy; 2026</footer>
+  </div>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>

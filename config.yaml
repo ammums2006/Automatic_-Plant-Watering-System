@@ -1,0 +1,30 @@
+system:
+  mode: "simulation"
+  log_level: "INFO"
+  database: "sqlite:///plant_watering.db"
+
+sensor:
+  reading_interval_sec: 2
+  simulate_min_moisture: 10
+  simulate_max_moisture: 90
+
+thresholds:
+  dry_threshold: 30
+  wet_threshold: 60
+  critical_dry: 15
+
+pump:
+  gpio_pin: 7
+  run_duration_sec: 5
+  cooldown_sec: 10
+
+dashboard:
+  host: "0.0.0.0"
+  port: 5000
+  refresh_interval_ms: 2000
+
+alerts:
+  email_enabled: false
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  notify_email: "alert@example.com"
